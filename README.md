@@ -8,7 +8,7 @@ It also fetches **YouTube cooking videos** related to the recipe for an enhanced
 
 ## 🚀 Features
 
-- 🧑‍🍳 User registration & login with secure password hashing (bcrypt)
+- 🧑‍🍳 User registration & login with secure password
 - 🔍 Search recipes by ingredients
 - 🍛 View detailed recipe info (title, ingredients, instructions, cuisine, dietary restrictions)
 - 🎥 YouTube API integration to show related cooking videos
