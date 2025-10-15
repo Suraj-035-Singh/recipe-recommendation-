@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe['title']</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>{{ recipe['title'] }}</h1>
+    <p><strong>Ingredients:</strong> {{ recipe['ingredients'] }}</p>
+    <p><strong>Instructions:</strong> {{ recipe['instructions'] }}</p>
+    <p><strong>Cuisine:</strong> {{ recipe['cuisine'] }}</p>
+    <p><strong>Dietary Restrictions:</strong> {{ recipe['dietary_restrictions'] }}</p>
+
+    {% if youtube_videos %}
+        <h2>Videos for {{ recipe['title'] }}</h2>
+        <ul>
+            {% for video in youtube_videos %}
+                <li>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/{{ video['id']['videoId'] }}" frameborder="0" allowfullscreen></iframe>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="{{ url_for('search') }}">Back to Search</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</body>
+</html>
+

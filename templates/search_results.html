@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* Additional CSS styles specific to search results page */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .recipe {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 20px;
+        }
+        .recipe h2 {
+            color: #555;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .recipe p {
+            margin-bottom: 10px;
+        }
+        .recipe .instructions {
+            white-space: pre-wrap; /* Preserve line breaks in instructions */
+        }
+        .recipe .tags {
+            font-size: 0.9em;
+            color: #888;
+        }
+        .no-recipes {
+            text-align: center;
+            color: #888;
+        }
+        .action-links {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .action-links a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: #333;
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .action-links a:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search Results</h1>
+
+        {% if recipes %}
+            {% for recipe in recipes %}
+                <div class="recipe">
+                    <h2>{{ recipe['title'] }}</h2>
+                    <p><strong>Ingredients:</strong> {{ recipe['ingredients'] }}</p>
+                    <p><strong>Instructions:</strong></p>
+                    <p class="instructions">{{ recipe['instructions'] }}</p>
+                    <p class="tags">
+                        <strong>Cuisine:</strong> {{ recipe['cuisine'] }} |
+                        <strong>Dietary Restrictions:</strong> {{ recipe['dietary_restrictions'] }}
+                    </p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-recipes">No recipes found.</p>
+        {% endif %}
+
+        <div class="action-links">
+            <a href="{{ url_for('search') }}">Back to Search</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

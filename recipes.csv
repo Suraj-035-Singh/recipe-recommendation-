@@ -1,0 +1,6 @@
+id,title,ingredients,instructions,cuisine,dietary_restrictions
+1,Spaghetti Carbonara,"spaghetti, bacon, eggs, parmesan, olive oil,pepper","Cook spaghetti, fry bacon, mix eggs and parmesan, combine all",Italian,NONVegetarian
+2,Vegetable Stir Fry,"broccoli, bell pepper, carrot, soy sauce, ginger, garlic","Stir fry vegetables, add soy sauce and ginger",Chinese,NONVegetarian
+3,Chicken Curry,"chicken, curry powder, coconut milk, garlic, ginger, onion","Cook chicken, add spices, add coconut milk, simmer",Indian,NONVegetarian
+4,Guacamole,"avocado, lime, salt, tomato, onion, cilantro","Mash avocado, mix all ingredients",Mexican,Vegetarian
+
